@@ -1,0 +1,2 @@
+# Lets the input group, which black_cat runs with, create the virtual keyboard.
+KERNEL=="uinput", SUBSYSTEM=="misc", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"

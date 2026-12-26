@@ -1,0 +1,48 @@
+# Built by `make packages`, which runs nfpm from the repository root.
+# Debian package names cannot hold an underscore.
+name: black-cat
+arch: amd64
+version: ${VERSION}
+maintainer: Paweł Lenartowicz <pawellenartowicz@proton.me>
+description: Blocks a keyboard while a cat walks on it
+homepage: https://github.com/pawlenartowicz/black_cat
+license: GPL-3.0-or-later
+section: utils
+
+contents:
+  - src: target/release/black_cat
+    dst: /usr/bin/black_cat
+    file_info: { mode: 0755 }
+  - src: target/release/black_cat-settings
+    dst: /usr/bin/black_cat-settings
+    file_info: { mode: 0755 }
+  - src: packaging/60-black_cat.rules
+    dst: /usr/lib/udev/rules.d/60-black_cat.rules
+    file_info: { mode: 0644 }
+  - src: data/io.github.pawlenartowicz.BlackCat.desktop
+    dst: /usr/share/applications/io.github.pawlenartowicz.BlackCat.desktop
+    file_info: { mode: 0644 }
+  - src: data/io.github.pawlenartowicz.BlackCat.png
+    dst: /usr/share/icons/hicolor/16x16/apps/io.github.pawlenartowicz.BlackCat.png
+    file_info: { mode: 0644 }
+  - src: LICENSE
+    dst: /usr/share/licenses/black_cat/LICENSE
+    file_info: { mode: 0644 }
+
+scripts:
+  postinstall: packaging/postinstall.sh
+
+overrides:
+  deb:
+    depends:
+      - libc6 (>= 2.35)
+      - libgtk-4-1 (>= 4.6)
+      - libadwaita-1-0 (>= 1.1)
+      - udev
+  rpm:
+    # Library names, which Fedora and openSUSE share while their package names differ.
+    depends:
+      - libc.so.6(GLIBC_2.35)(64bit)
+      - libgtk-4.so.1()(64bit)
+      - libadwaita-1.so.0()(64bit)
+      - group(input)

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=black_cat
+Comment=Blocks a keyboard while a cat walks on it
+Exec=black_cat
+Icon=io.github.pawlenartowicz.BlackCat
+Categories=Utility;
+Terminal=false
+StartupNotify=false
