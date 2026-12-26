@@ -1,7 +1,7 @@
 name: Release
 
 # A pushed tag like v0.1.0 builds black_cat and attaches a deb, an rpm, install.sh and
-# black-cat.tar.gz, to extract into ~/.local, to a GitHub release of that tag.
+# black-cat.tar.gz, to extract into /usr/local, to a GitHub release of that tag.
 # The file names hold no version, so releases/latest/download/<name> always links to the newest one.
 # A manual run builds the same files and publishes nothing.
 on:
@@ -35,7 +35,7 @@ jobs:
           # A manual run has a branch name here, which is no version.
           VERSION: ${{ github.event_name == 'push' && github.ref_name || '0.0.0' }}
       - name: Tarball
-        # Laid out like ~/.local, with file entries only, so extracting never touches existing folders.
+        # Laid out like /usr/local, with file entries only, so extracting never touches existing folders.
         run: |
           make install DESTDIR=pkg PREFIX=
           install -Dm644 LICENSE pkg/share/licenses/black_cat/LICENSE

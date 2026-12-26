@@ -27,7 +27,7 @@ main() {
     elif command -v dnf >/dev/null; then
         sudo dnf install -y "$files/black-cat.rpm"
     else
-        echo "This script knows only apt and dnf. For other systems, see $repo#other-systems" >&2
+        echo "This script knows only apt and dnf. For other systems, see $repo#other-distributions" >&2
         exit 1
     fi
 
